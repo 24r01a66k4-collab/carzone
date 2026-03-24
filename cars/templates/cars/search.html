@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Cars</title>
+</head>
+<body>
+
+<h1>Search Results</h1>
+
+{% for car in cars %}
+    <div>
+        <img src="{{ car.photo.url }}" width="200">
+        <h2>{{ car.title }}</h2>
+        <p>₹{{ car.price }}</p>
+        <a href="{% url 'car_detail' car.id %}">View</a>
+    </div>
+    <hr>
+{% empty %}
+    <p>No cars found.</p>
+{% endfor %}
+
+</body>
+</html>
